@@ -171,11 +171,11 @@ router.post(`/auth/saml/redirect`, bodyParser.urlencoded({ extended: false }), p
 ```
 
 There are two things
-1. `router.get(`/auth/saml/`)`: It will generate SAML request as per configuration in passport saml strategy and redirect you to IDP Page for authentication.
+1. It will generate SAML request as per configuration in passport saml strategy and redirect you to IDP Page for authentication.
 
-2. `router.post(`/auth/saml/redirect`)`: After user authentication at IDP side, IDP redirect back to this endpoint with `HTTP Post` request and SAML Assertion
+2. After user authentication at IDP side, IDP redirect back to this endpoint with `HTTP Post` request and SAML Assertion
 
-If all is ok then your control will be passed to passport verify section:`
+If all is ok then your control will be passed to passport verify section:
 
 ```js
 const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
