@@ -39,6 +39,8 @@ For Example: You login into Google Gmail one application then you can use Google
 www.websequencediagrams.com
 title SAML SSO Flow
 
+title SAML SSO Flow
+
 user->SP: Click on login button on page or request for protected data
 SP->IDP: SAML authentication request
 IDP->user: Prompt and show login page
@@ -46,10 +48,10 @@ note left of IDP: If user alredy logged in then directly allow ie. SSO
 user->IDP: enter credentials
 IDP->IDP: authenticate the user
 IDP->SP: send authentication resposne to SP i.e. SAML Assertion
-SP->User: Verify user and allow access to use protected data
+SP->user: Verify user and allow access to use protected data
 ```
 
-![saml-auth-flow](https://user-images.githubusercontent.com/39133739/93073716-fb53e100-f6a0-11ea-82c8-393e08a74fec.png)
+![saml-auth-flow](https://user-images.githubusercontent.com/39133739/93079962-9e5d2880-f6aa-11ea-9521-feee3d4b4151.png)
 
 # Integration and Implementation
 
