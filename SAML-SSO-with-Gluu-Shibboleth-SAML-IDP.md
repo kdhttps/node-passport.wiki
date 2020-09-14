@@ -10,17 +10,21 @@ In this blog, I am going your about SAML flow, SAML configuration in Gluu CE(Shi
 
 # Terminology
 
-1. IDP
-It stand for Identity Provider. It is just a SAML server which follow the SAML Open Standard and provide authentication and authorization facilities. 
+### 1. IDP
+
+It stand for `Identity Provider`. It is just a SAML server which follow the `SAML Open Standard` and provide `authentication` and `authorization` facilities. 
 
 For Example: Shibboleth SAML IDP which comes with Gluu CE.
 
-2. SP
+### 2. SP
+        
 Service Provider is the application or software which you are using to access facilities and features. 
 
-For example: You have one `File Storage` application where you are storing your all data. Before accessing this data, it prompt your for security. So your `File Storage` application use `Gluu Shibboleth SAML IDP` to authenticate you and secure your data. In  this 
+For example: You have one `File Storage` application where you are storing your all data. Before accessing this data, it prompt or show login page to you for security and authentication. So here your `File Storage` application use `Gluu Shibboleth SAML IDP` to authenticate you and secure your data. In this the `File Storage` application is SP and `Gluu Shibboleth` is `SAML IDP`.
 
 
 # What is SAML?
 
-SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Indetity Provider) and SP(Service Provider).
+SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Indetity Provider) and SP(Service Provider). It is like framework. It define all the request and response  so that we can achieve authentication, authorization, and Single Sign On(SSO) feature with Full Security.
+
+ 
