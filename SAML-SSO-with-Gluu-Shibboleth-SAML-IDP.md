@@ -166,7 +166,7 @@ This is available in my code [here](https://github.com/kdhttps/node-passport). L
 ```js
 router.get(`/auth/saml/`, passport.authenticate('saml', {}))
 
-router.post(`/auth/saml/redirect`, bodyParser.urlencoded({ extended: false }),, passport.authenticate('saml', {}))
+router.post(`/auth/saml/redirect`, bodyParser.urlencoded({ extended: false }), passport.authenticate('saml', {}))
 ```
 
 There are two things
@@ -174,5 +174,18 @@ There are two things
 
 2. `router.post(`/auth/saml/redirect`)`: After user authentication at IDP side, IDP redirect back to this endpoint with `HTTP Post` request and SAML Assertion
 
+If all is ok then your control will be passed to passport verify section:`
 
+```js
+const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
+  // verfiy section
+  (profile, done) => {
+    console.log('--- SAML Response ---', profile)
+    return done(null, { id: profile['urn:oid:0.9.2342.19200300.100.1.3'], name: profile['urn:oid:2.16.840.1.113730.3.1.241'] })
+  }
+)
+```
 
+And In profile you will get your user information.
+
+Thank you !!!
