@@ -25,6 +25,154 @@ For example: You have one `File Storage` application where you are storing your 
 
 # What is SAML?
 
-SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Indetity Provider) and SP(Service Provider). It is like framework. It define all the request and response  so that we can achieve authentication, authorization, and Single Sign On(SSO) feature with Full Security.
+SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Indetity Provider) and SP(Service Provider). It is like framework. It define all the request and response things so that you can achieve authentication, authorization, and Single Sign On(SSO) feature with Full Security.
 
- 
+# What is SSO?
+
+You need to login once and you can use any application of Currently logged in organization.
+
+For Example: You login into Google Gmail one application then you can use Google Drive, Google Keep Node and others Google Applications.
+
+# Flow
+
+```
+www.websequencediagrams.com
+title SAML SSO Flow
+
+user->SP: Click on login button on page or request for protected data
+SP->IDP: SAML authentication request
+IDP->user: Prompt and show login page
+note left of IDP: If user alredy logged in then directly allow ie. SSO
+user->IDP: enter credentials
+IDP->IDP: authenticate the user
+IDP->SP: send authentication resposne to SP i.e. SAML Assertion
+SP->User: Verify user and allow access to use protected data
+```
+
+![saml-auth-flow](https://user-images.githubusercontent.com/39133739/93073716-fb53e100-f6a0-11ea-82c8-393e08a74fec.png)
+
+# Integration and Implementation
+
+### Register [Passport-SAML](https://github.com/node-saml/passport-saml) strategy
+
+Code is [here](https://github.com/kdhttps/node-passport). 
+
+* As per my code, Node SP is running on `http://localhost:4200`
+* Gluu IDP is running on `https://gluu.mali.org`
+* Callback URL as per my code is `http://localhost:4200/auth/saml/redirect`. IDP send back to SP with SAML assertion to this endpoint and it should be `HTTP Post` as per current configuration.
+
+I am using Passport SAML client in my Node Application. It is good library or client that provide many facility to quickly configure the SAML SSO into your Node Application. [More details](https://github.com/node-saml/passport-saml)
+
+First thing we need to register the passport-saml strategy.
+
+```javascript
+
+const PassportSAMLStrategy = require('passport-saml').Strategy;
+
+samlConfig: {
+    entryPoint: 'https://gluu.mali.org/idp/profile/SAML2/POST/SSO',
+    identifierFormat: 'urn:oasis:names:tc:SAML:2.0:nameid-format:transient',
+    authnRequestBinding: 'HTTP-POST',
+    issuer: 'passport_saml_rp',
+    skipRequestCompression: true,
+    callbackUrl: 'http://localhost:4200/auth/saml/redirect',
+    cert: 'MIIDbTC...Z5X7Ykd/DrrGc=',
+    requestIdExpirationPeriodMs: 3600000,
+    decryptionPvk: '-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEA0MQHOuNNQ6c...LAOWSw==\n-----END RSA PRIVATE KEY-----\n'
+  }
+
+const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
+  // verfiy
+  (profile, done) => {
+    console.log('--- SAML Response ---', profile)
+    return done(null, { id: profile['urn:oid:0.9.2342.19200300.100.1.3'], name: profile['urn:oid:2.16.840.1.113730.3.1.241'] })
+  }
+)
+passport.use(
+  oPassportOIDCStrategy
+)
+```
+
+### What is `cert` in passport `samlConfig`? How to get it?
+
+It is the IDP's public signing certificate used to validate the signatures of the incoming SAML Responses.
+
+As Per Gluu settings you can get this in `https://[your-idp-url]/idp/shibboleth`. In my case I use `https://gluu.mali.org/idp/shibboleth`.
+
+Copy the public cert from `<ds:X509Certificate>` tag inside of `<KeyDescriptor use="signing">` and past it into passport config key `cert`.
+
+### What is `decryptionPvk` in passport `samlConfig`? How to get it?
+
+It is private key that will be used to attempt to decrypt any encrypted assertions that are received by our node application.
+
+As Per gluu settings you can get this key in gluu chroot and the path is `/etc/certs/passport-sp.key`. Open this file copy content and past it into `decryptionPvk` in passport config.
+
+### Generate a Service Provider(SP) metadata
+
+In this step we will generate the SP metadata and register it into Gluu IDP as a Trust Relationship.
+
+I've created Node CLI Program where you can easily pass some certs details and generate a SP metadata file.
+
+The program is [here](https://github.com/kdhttps/node-passport/blob/master/utils/generate-service-provider-metadata.js)
+
+You need to set two certs in file.
+
+1. decryptionCert: /etc/certs/passport-sp.crt in Gluu CE Case
+2. signingCert: the cert from url https://<your.idp.com>/idp/shibboleth endpoint in side `signing` > `ds:X509Certificate`. It is same which we pass in passport `cert` config above.
+
+After settings values, run below command
+
+```sh
+$ node generate-service-provider-metadata.js
+```
+
+It will generate `local.xml` in current directory. Next step is to register this xml into your Gluu IDP as SP Metadata so that In SMAL Request your IDP can verify your SP.
+
+### Create TR(Trust Relationship) in Gluu IDP
+
+- Go to Gluu Admin UI - oxTrust identity
+- Go to menu SAML > Add Trust Relationship
+- Add whatever you want in `Display Name` and `Description`
+- Select entity type `Single SP`
+- Select Metadata local `File`
+- Select your `local.xml` file
+- Skip Logout URL for now
+- Check the box of `Configure Relying Party:` then click on `Configure Relying Party` - the right side of checkbox
+- Now it will open one model popup
+- Select `SAML2SSO` and Add
+- Enter `assertionLifetime: 300000`
+- Select `Sign Responses: Always`
+- Select `Sign Assertions: Never`
+- Select `Sign Request: Conditional`
+- Select `Encrypt Assertions: Always`
+- Select `Encrypt Name IDs: Always`
+- Select `Default Authn Methods: urn:oasis:names:tc:SAML:2.0:ac:classes:Password`
+- Checked true `includeAttributeStatement?`
+- Checked true `Support Unspecified NameIdFormat?`
+- Select `SAML:2.0:nameid-format:transient` and add
+- Now `Release additional attributes` which is at right side, select attribute you want after authentication.
+- Click on Save
+
+### Configure passport-saml in IDP
+
+Gluu has some custom authentication script by which you can control the authentication flow at IDP. for saml you need to enable the `passport_saml` script. Check [Gluu CE Docs here](https://gluu.org/docs/gluu-server/authn-guide/inbound-saml-passpor) for more details.
+
+In `passport_saml` script there is one more option for SAML ACRs `Select SAML ACRS:` so select all acrs and `update` script.
+
+### Authentication request in Node App
+
+This is available in my code [here](https://github.com/kdhttps/node-passport). Let's take a quick look.
+
+```js
+router.get(`/auth/saml/`, passport.authenticate('saml', {}))
+
+router.post(`/auth/saml/redirect`, bodyParser.urlencoded({ extended: false }),, passport.authenticate('saml', {}))
+```
+
+There are two things
+1. `router.get(`/auth/saml/`)`: It will generate SAML request as per configuration in passport saml strategy and redirect you to IDP Page for authentication.
+
+2. `router.post(`/auth/saml/redirect`)`: After user authentication at IDP side, IDP redirect back to this endpoint with `HTTP Post` request and SAML Assertion
+
+
+
