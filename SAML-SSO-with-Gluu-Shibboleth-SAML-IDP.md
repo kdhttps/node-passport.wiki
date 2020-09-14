@@ -54,7 +54,7 @@ SP->user: Verify user and allow access to use protected data
 
 # Integration and Implementation
 
-### Register [Passport-SAML](https://github.com/node-saml/passport-saml) strategy
+### Step 1: Register [Passport-SAML](https://github.com/node-saml/passport-saml) strategy
 
 Code is [here](https://github.com/kdhttps/node-passport). 
 
@@ -94,7 +94,7 @@ passport.use(
 )
 ```
 
-### What is `cert` in passport `samlConfig`? How to get it?
+### Step 2: What is `cert` in passport `samlConfig`? How to get it?
 
 It is the IDP's public signing certificate used to validate the signatures of the incoming SAML Responses.
 
@@ -102,13 +102,13 @@ As Per Gluu settings you can get this in `https://[your-idp-url]/idp/shibboleth`
 
 Copy the public cert from `<ds:X509Certificate>` tag inside of `<KeyDescriptor use="signing">` and past it into passport config key `cert`.
 
-### What is `decryptionPvk` in passport `samlConfig`? How to get it?
+### Step 3: What is `decryptionPvk` in passport `samlConfig`? How to get it?
 
 It is private key that will be used to attempt to decrypt any encrypted assertions that are received by our node application.
 
 As Per gluu settings you can get this key in gluu chroot and the path is `/etc/certs/passport-sp.key`. Open this file copy content and past it into `decryptionPvk` in passport config.
 
-### Generate a Service Provider(SP) metadata
+### Step 4: Generate a Service Provider(SP) metadata
 
 In this step we will generate the SP metadata and register it into Gluu IDP as a Trust Relationship.
 
@@ -129,7 +129,7 @@ $ node generate-service-provider-metadata.js
 
 It will generate `local.xml` in current directory. Next step is to register this xml into your Gluu IDP as SP Metadata so that In SMAL Request your IDP can verify your SP.
 
-### Create TR(Trust Relationship) in Gluu IDP
+### Step 5: Create TR(Trust Relationship) in Gluu IDP
 
 - Go to Gluu Admin UI - oxTrust identity
 - Go to menu SAML > Add Trust Relationship
@@ -154,13 +154,13 @@ It will generate `local.xml` in current directory. Next step is to register this
 - Now `Release additional attributes` which is at right side, select attribute you want after authentication.
 - Click on Save
 
-### Configure passport-saml in IDP
+### Step 6: Configure passport-saml in IDP
 
 Gluu has some custom authentication script by which you can control the authentication flow at IDP. for saml you need to enable the `passport_saml` script. Check [Gluu CE Docs here](https://gluu.org/docs/gluu-server/authn-guide/inbound-saml-passpor) for more details.
 
 In `passport_saml` script there is one more option for SAML ACRs `Select SAML ACRS:` so select all acrs and `update` script.
 
-### Authentication request in Node App
+### Step 7: Authentication request in Node App
 
 This is available in my code [here](https://github.com/kdhttps/node-passport). Let's take a quick look.
 
