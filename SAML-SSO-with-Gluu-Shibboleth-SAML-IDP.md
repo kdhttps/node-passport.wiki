@@ -37,7 +37,6 @@ For Example: You login into Google Gmail one application then you can use Google
 
 ```
 www.websequencediagrams.com
-title SAML SSO Flow
 
 title SAML SSO Flow
 
