@@ -1,6 +1,6 @@
 # SAML SSO
 
-In this blog, I am going to describe you about SAML SSO SP(Service Provider) Initiated flow, SAML configuration in Gluu CE(Shibboleth SAML IDP) and Configure your Node Application as a Service Provider(SP).
+In this blog, I am going to describe to you about SAML SSO SP(Service Provider) Initiated flow, SAML configuration in Gluu CE(Shibboleth SAML IDP), and Configure your Node Application as a Service Provider(SP).
 
 # Prerequisite
 
@@ -14,41 +14,41 @@ In this blog, I am going to describe you about SAML SSO SP(Service Provider) Ini
 
 It stand for `Identity Provider`. It is just a SAML server which follow the `SAML Open Standard` and provide `authentication` and `authorization` facilities. 
 
-For Example: Shibboleth SAML IDP which comes with Gluu CE. During installation of Gluu CE, you will get prompt to install `Shibboleth SAML`, enter `Yes` and install it.
+For Example: Shibboleth SAML IDP which comes with Gluu CE. During the installation of Gluu CE, you will get prompt to install `Shibboleth SAML`, enter `Yes` and install it.
 
 ### 2. SP
         
 Service Provider is the application or software which users are use to access facilities, features and you can say protected resources. 
 
-For example: You have one `File Storage` application where you are storing your all data. Before accessing this data, it prompt or show login page to you for security and authentication. So here your `File Storage` application use `Gluu Shibboleth SAML IDP` to authenticate you and secure your data. In this the `File Storage` application is SP and `Gluu Shibboleth` is `SAML IDP`.
+For example: You have one `File Storage` application where you are storing your all data. Before accessing this data, it prompts or show a login page to you for security and authentication. So here your `File Storage` application use `Gluu Shibboleth SAML IDP` to authenticate you and secure your data. In this the `File Storage` application is SP and `Gluu Shibboleth` is `SAML IDP`.
 
 
 # What is SSO?
 
 You need to login once and you can use any application of Currently logged in organization.
 
-For Example: You login into Google Gmail one application then you can use Google Drive, Google Keep Node and others Google Applications.
+For Example: You login to Google Gmail one application then you can use Google Drive, Google Keep Node and others Google Applications.
 
 # What is SAML?
 
-SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Indetity Provider) and SP(Service Provider). It is like framework where defines many flows and clearly defines how to request and response for auth so that you can achieve authentication, authorization, and Single Sign On(SSO) feature with Full Security features.
+SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Identity Provider) and SP(Service Provider). It is like a framework where defines many flows and clearly defines how to request and respond for auth so that you can achieve authentication, authorization, and Single Sign-On(SSO) feature with Full Security features.
 
 # SP Initiated Flow
 
-There are many flows in SAML. Currently we are trying the most common and used flow that is SP initiated flow. In which the SP first request for user authentication to the IDP
+There are many flows in SAML. Currently, we are trying the most common and used flow that is SP initiated flow. In which the SP first request for user authentication to the IDP
 
 ```
 www.websequencediagrams.com
 
 title SAML SSO Flow
 
-user->SP: Click on login button on page or request for protected data
+user->SP: Click on the login button on page or request for protected data
 SP->IDP: SAML authentication request
 IDP->user: Prompt and show login page
-note left of IDP: If user alredy logged in then directly allow ie. SSO
+note left of IDP: If the user already logged in then directly allow ie. SSO
 user->IDP: enter credentials
 IDP->IDP: authenticate the user
-IDP->SP: send authentication resposne to SP i.e. SAML Assertion
+IDP->SP: send authentication response to SP i.e. SAML Assertion
 SP->user: Verify user and allow access to use protected data
 ```
 
@@ -58,13 +58,13 @@ SP->user: Verify user and allow access to use protected data
 
 ### Step 1: Register [Passport-SAML](https://github.com/node-saml/passport-saml) strategy - SP Configuration
 
-We are here making our custom SP which request IDP for user authentication. We are using `Passport-SAML` to make it easy. Code is [here](https://github.com/kdhttps/node-passport).
+We are here making our custom SP(Nodejs App) which requests IDP for user authentication. We are using `Passport-SAML` to make it easy. Code is [here](https://github.com/kdhttps/node-passport).
 
 * As per my code, Node SP is running on `http://localhost:4200`
 * Gluu IDP is running on `https://gluu.mali.org`
 * Callback URL as per my code is `http://localhost:4200/auth/saml/redirect`. IDP send back to SP with SAML assertion to this endpoint and it should be `HTTP POST` as per current configuration. In SAML language it is known as `ACS(Assertion Consumer Service) URL`.
 
-I am using Passport SAML client in my Node Application. It is good library or client that provide many facility to quickly configure the SAML SSO into your Node Application. [More details](https://github.com/node-saml/passport-saml)
+I am using the Passport SAML client in my Node Application. It is a good library or client that provides many facilities to quickly configure the SAML SSO into your Node application. [More details](https://github.com/node-saml/passport-saml)
 
 First thing we need to register the passport-saml strategy.
 
@@ -100,21 +100,21 @@ passport.use(
 
 It is the IDP's public signing certificate used to validate the signatures of the incoming SAML Responses.
 
-As Per Gluu settings you can get this in `https://[your-idp-url]/idp/shibboleth`. In my case I use `https://gluu.mali.org/idp/shibboleth`.
+As Per Gluu settings you can get this in `https://[your-idp-url]/idp/shibboleth`. In my case, I use `https://gluu.mali.org/idp/shibboleth`.
 
 Copy the public cert from `<ds:X509Certificate>` tag inside of `<KeyDescriptor use="signing">` and past it into passport config key `cert`.
 
 ### Step 3: What is `decryptionPvk` in passport `samlConfig`? How to get it?
 
-It is private key that will be used to attempt to decrypt any encrypted assertions that are received by our node application.
+It is a private key that will be used to attempt to decrypt any encrypted assertions that are received by our node application.
 
 As Per gluu settings you can get this key in gluu chroot and the path is `/etc/certs/passport-sp.key`. Open this file copy content and past it into `decryptionPvk` in passport config.
 
 ### Step 4: Generate a Service Provider(SP) metadata
 
-In this step we will generate the SP metadata and register it into Gluu IDP as a Trust Relationship.
+In this step, we will generate the SP metadata and register it into Gluu IDP as a Trust Relationship.
 
-I've created Node CLI Program where you can easily pass some certs details and generate a SP metadata file.
+I've created the Node CLI Program where you can easily pass some certs details and generate an SP metadata file.
 
 The program is [here](https://github.com/kdhttps/node-passport/blob/master/utils/generate-service-provider-metadata.js)
 
@@ -129,7 +129,7 @@ After settings values, run below command
 $ node generate-service-provider-metadata.js
 ```
 
-It will generate `local.xml` in current directory. Next step is to register this xml into your Gluu IDP as SP Metadata so that In SMAL Request your IDP can verify your SP.
+It will generate `local.xml` in the current directory. The next step is to register this XML into your Gluu IDP as SP Metadata so that In SMAL Request your IDP can verify your SP.
 
 ### Step 5: Create TR(Trust Relationship) in Gluu IDP
 
@@ -140,7 +140,7 @@ It will generate `local.xml` in current directory. Next step is to register this
 - Select Metadata local `File`
 - Select your `local.xml` file
 - Skip Logout URL for now
-- Check the box of `Configure Relying Party:` then click on `Configure Relying Party` - the right side of checkbox
+- Check the box of `Configure Relying Party:` then click on `Configure Relying Party` - the right side of the checkbox
 - Now it will open one model popup
 - Select `SAML2SSO` and Add
 - Enter `assertionLifetime: 300000`
@@ -153,7 +153,7 @@ It will generate `local.xml` in current directory. Next step is to register this
 - Checked true `includeAttributeStatement?`
 - Checked true `Support Unspecified NameIdFormat?`
 - Select `SAML:2.0:nameid-format:transient` and add
-- Now `Release additional attributes` which is at right side, select attribute you want after authentication.
+- Now `Release additional attributes` which is at the right side, select the attribute you want after authentication.
 - Click on Save
 
 ### Step 6: Configure passport-saml in IDP
@@ -175,7 +175,7 @@ router.post(`/auth/saml/redirect`, bodyParser.urlencoded({ extended: false }), p
 There are two things
 1. It will generate SAML request as per configuration in passport saml strategy and redirect you to IDP Page for authentication.
 
-2. After user authentication at IDP side, IDP redirect back to this endpoint with `HTTP Post` request and SAML Assertion
+2. After user authentication at IDP side, IDP redirect back to this endpoint with an `HTTP Post` request and SAML Assertion
 
 If all is ok then your control will be passed to passport verify section:
 
@@ -189,6 +189,6 @@ const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig
 )
 ```
 
-And In profile you will get your user information.
+And In profile, you will get your user information.
 
 Thank you !!!
