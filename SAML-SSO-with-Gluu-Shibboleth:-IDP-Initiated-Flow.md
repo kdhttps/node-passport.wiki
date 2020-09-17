@@ -17,7 +17,7 @@ www.websequencediagrams.com
 
 title SAML SSO IDP-Initiated Flow
 
-User->IDP: user request to IDP Unsolicited endpoint with required parame providerId(entityId)
+User->IDP: user request to IDP Unsolicited endpoint with required param providerId(entityId)
 IDP->IDP: authenticate the user
 IDP->SP: send SAML assertion response to SP ACS URL
 SP->SP: SP validated the SAML assertion and get userinfo
