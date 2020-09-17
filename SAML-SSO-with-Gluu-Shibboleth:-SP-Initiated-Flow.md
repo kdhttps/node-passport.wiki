@@ -12,7 +12,7 @@ In this blog, I am going to describe to you about SAML SSO SP(Service Provider) 
 
 ### 1. IDP
 
-It stand for `Identity Provider`. It is just a SAML server which follow the `SAML Open Standard` and provide `authentication` and `authorization` facilities. 
+It stand for `Identity Provider`. It is just a SAML server which follows the `SAML Open Standard` and provides `authentication` and `authorization` facilities. 
 
 For Example: Shibboleth SAML IDP which comes with Gluu CE. During the installation of Gluu CE, you will get prompt to install `Shibboleth SAML`, enter `Yes` and install it.
 
@@ -27,11 +27,11 @@ For example: You have one `File Storage` application where you are storing your 
 
 You need to login once and you can use any application of Currently logged in organization.
 
-For Example: You login to Google Gmail one application then you can use Google Drive, Google Keep Node and others Google Applications.
+For Example: You login to Google Gmail one application then you can use Google Drive, Google Keep Node, and other Google Applications.
 
 # What is SAML?
 
-SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Identity Provider) and SP(Service Provider). It is like a framework where defines many flows and clearly defines how to request and respond for auth so that you can achieve authentication, authorization, and Single Sign-On(SSO) feature with Full Security features.
+SAML is Security Assertion Markup Language where it defines some open standard to exchanging authentication and authorization data between IDP(Identity Provider) and SP(Service Provider). It is like a framework where defines many flows and clearly defines how to request and respond for auth so that you can achieve authentication, authorization, and Single Sign-On(SSO) feature with Full Security features.
 
 # SP Initiated Flow
 
