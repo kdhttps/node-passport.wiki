@@ -12,7 +12,7 @@ In this blog, I am going to describe to you about SAML SSO SP(Service Provider) 
 
 ### 1. IDP
 
-It stand for `Identity Provider`. It is just a SAML server which follows the `SAML Open Standard` and provides `authentication` and `authorization` facilities. 
+It stand for `Identity Provider`. It is just a SAML server that follows the `SAML Open Standard` and provides `authentication` and `authorization` facilities. 
 
 For Example: Shibboleth SAML IDP which comes with Gluu CE. During the installation of Gluu CE, you will get prompt to install `Shibboleth SAML`, enter `Yes` and install it.
 
