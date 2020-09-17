@@ -33,7 +33,9 @@ You need to login once and you can use any application of Currently logged in or
 
 For Example: You login into Google Gmail one application then you can use Google Drive, Google Keep Node and others Google Applications.
 
-# Flow
+# SP Initiated Flow
+
+There are many flows in SAML. Currently we are trying the most common and used flow that is SP initiated flow. In which the SP first request for user authentication to the IDP
 
 ```
 www.websequencediagrams.com
