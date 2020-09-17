@@ -1,6 +1,6 @@
 # SAML SSO
 
-In this blog, I am going to describe you about SAML flow, SAML configuration in Gluu CE(Shibboleth SAML IDP) and Configure your Node Application as a Service Provider(SP).
+In this blog, I am going to describe you about SAML SSO SP(Service Provider) Initiated flow, SAML configuration in Gluu CE(Shibboleth SAML IDP) and Configure your Node Application as a Service Provider(SP).
 
 # Prerequisite
 
