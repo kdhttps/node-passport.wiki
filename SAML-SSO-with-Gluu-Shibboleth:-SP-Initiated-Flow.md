@@ -14,24 +14,24 @@ In this blog, I am going to describe you about SAML SSO SP(Service Provider) Ini
 
 It stand for `Identity Provider`. It is just a SAML server which follow the `SAML Open Standard` and provide `authentication` and `authorization` facilities. 
 
-For Example: Shibboleth SAML IDP which comes with Gluu CE.
+For Example: Shibboleth SAML IDP which comes with Gluu CE. During installation of Gluu CE, you will get prompt to install `Shibboleth SAML`, enter `Yes` and install it.
 
 ### 2. SP
         
-Service Provider is the application or software which you are using to access facilities and features. 
+Service Provider is the application or software which users are use to access facilities, features and you can say protected resources. 
 
 For example: You have one `File Storage` application where you are storing your all data. Before accessing this data, it prompt or show login page to you for security and authentication. So here your `File Storage` application use `Gluu Shibboleth SAML IDP` to authenticate you and secure your data. In this the `File Storage` application is SP and `Gluu Shibboleth` is `SAML IDP`.
 
-
-# What is SAML?
-
-SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Indetity Provider) and SP(Service Provider). It is like framework. It define all the request and response things so that you can achieve authentication, authorization, and Single Sign On(SSO) feature with Full Security.
 
 # What is SSO?
 
 You need to login once and you can use any application of Currently logged in organization.
 
 For Example: You login into Google Gmail one application then you can use Google Drive, Google Keep Node and others Google Applications.
+
+# What is SAML?
+
+SAML is Security Assertion Markup Language where is define some open standard to exchanging authentication and authorization data between IDP(Indetity Provider) and SP(Service Provider). It is like framework where defines many flows and clearly defines how to request and response for auth so that you can achieve authentication, authorization, and Single Sign On(SSO) feature with Full Security features.
 
 # SP Initiated Flow
 
@@ -56,13 +56,13 @@ SP->user: Verify user and allow access to use protected data
 
 # Integration and Implementation
 
-### Step 1: Register [Passport-SAML](https://github.com/node-saml/passport-saml) strategy
+### Step 1: Register [Passport-SAML](https://github.com/node-saml/passport-saml) strategy - SP Configuration
 
-Code is [here](https://github.com/kdhttps/node-passport). 
+We are here making our custom SP which request IDP for user authentication. We are using `Passport-SAML` to make it easy. Code is [here](https://github.com/kdhttps/node-passport).
 
 * As per my code, Node SP is running on `http://localhost:4200`
 * Gluu IDP is running on `https://gluu.mali.org`
-* Callback URL as per my code is `http://localhost:4200/auth/saml/redirect`. IDP send back to SP with SAML assertion to this endpoint and it should be `HTTP Post` as per current configuration.
+* Callback URL as per my code is `http://localhost:4200/auth/saml/redirect`. IDP send back to SP with SAML assertion to this endpoint and it should be `HTTP POST` as per current configuration. In SAML language it is known as `ACS(Assertion Consumer Service) URL`.
 
 I am using Passport SAML client in my Node Application. It is good library or client that provide many facility to quickly configure the SAML SSO into your Node Application. [More details](https://github.com/node-saml/passport-saml)
 
@@ -120,8 +120,8 @@ The program is [here](https://github.com/kdhttps/node-passport/blob/master/utils
 
 You need to set two certs in file.
 
-1. decryptionCert: /etc/certs/passport-sp.crt in Gluu CE Case
-2. signingCert: the cert from url https://<your.idp.com>/idp/shibboleth endpoint in side `signing` > `ds:X509Certificate`. It is same which we pass in passport `cert` config above.
+1. `decryptionCert`: `/etc/certs/passport-sp.crt` in `Gluu CE` Case
+2. `signingCert`: the cert from `https://<your.idp.com>/idp/shibboleth` endpoint in side `signing` > `ds:X509Certificate`. It is same which we pass in passport `cert` config above.
 
 After settings values, run below command
 
