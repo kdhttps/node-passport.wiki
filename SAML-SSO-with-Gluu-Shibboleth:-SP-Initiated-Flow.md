@@ -40,7 +40,7 @@ There are many flows in SAML. Currently, we are trying the most common and used 
 ```
 www.websequencediagrams.com
 
-title SAML SSO Flow
+title SAML SSO SP Initiated Flow
 
 user->SP: Click on the login button on page or request for protected data
 SP->IDP: SAML authentication request
