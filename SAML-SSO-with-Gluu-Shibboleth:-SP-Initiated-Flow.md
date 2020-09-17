@@ -58,7 +58,9 @@ SP->user: Verify user and allow access to use protected data
 
 ### Step 1: Register [Passport-SAML](https://github.com/node-saml/passport-saml) strategy - SP Configuration
 
-We are here making our custom SP(Nodejs App) which requests IDP for user authentication. We are using `Passport-SAML` to make it easy. Code is [here](https://github.com/kdhttps/node-passport).
+We are here making our custom SP(Nodejs App) which requests IDP for user authentication. We are using `Passport-SAML` to make it easy. 
+
+> For demo, I've created and using [node-passport](https://github.com/kdhttps/node-passport) as a Service Provider, Code is [here](https://github.com/kdhttps/node-passport).
 
 * As per my code, Node SP is running on `http://localhost:4200`
 * Gluu IDP is running on `https://gluu.mali.org`
