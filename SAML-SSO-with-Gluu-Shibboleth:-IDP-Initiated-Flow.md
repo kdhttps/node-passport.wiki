@@ -59,4 +59,24 @@ You can pass some more query parameters in request:
 1. `target`(optional) is `relay state`, after the flow, SP redirect the user to this endpoint.
 1. `time`(optional) is the timestamp to help with stale request detection
 
-That's it. You just need to build this IDP request URL for implementation, the next flow will continue as per your configuration.
+That's it. You just need to build this IDP request URL for implementation, the next flow will continue as per your configuration. Let's get more details about the next flow.
+
+## IDP sends SAML Assertion response to SP
+
+After user authentication, IDP sends HTTP Post SAML Assertion response to SP at ACS URL. Here SP get userinfo from SAML assertion, redirect and allow user to access resources.
+
+As per `node-passport` code, after assertion, your control will be in the passport `verify` section.
+
+```
+const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
+  // verfiy section
+  (profile, done) => {
+    console.log('--- SAML Response ---', profile)
+    return done(null, { id: profile['urn:oid:0.9.2342.19200300.100.1.3'], name: profile['urn:oid:2.16.840.1.113730.3.1.241'] })
+  }
+)
+```
+
+Now you have control, process requests as you want.
+
+Thank you !!!
