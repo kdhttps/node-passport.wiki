@@ -17,14 +17,24 @@ www.websequencediagrams.com
 
 title SAML SSO IDP-Initiated Flow
 
-User->IDP: user request to IDP Unsolicited endpoint with required param providerId(entityId)
+User->IDP: Request to IDP
+note over User,IDP
+Request to IDP Unsolicited endpoint with required query param 
+providerId(SP entityId) and optional target(relay state)
+e.g. https://idp.com/idp/profile/SAML2/Unsolicited/SSO?providerId=https://saml_rp.com
+end note
 IDP->IDP: authenticate the user
 IDP->SP: send SAML assertion response to SP ACS URL
 SP->SP: SP validated the SAML assertion and get userinfo
+note over SP
+Now you have authenticated user,
+if target(relay state) is there in request then redirect user there
+otherwise you have already control, redirect as you want
+end note
 SP->User: allow user to use the resources
 ```
 
-![idp-initiated](https://user-images.githubusercontent.com/39133739/93489003-a1634d80-f924-11ea-8569-3b007104ef11.png)
+![SAML SSO IDP-Initiated Flow](https://user-images.githubusercontent.com/39133739/93565286-bda8ce00-f9a8-11ea-93d3-6292d4713dc7.png)
 
 # Implementation
 
