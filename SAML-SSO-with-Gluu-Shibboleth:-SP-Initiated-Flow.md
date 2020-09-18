@@ -5,8 +5,9 @@ In this blog, I am going to describe to you about SAML SSO SP(Service Provider) 
 # Prerequisite
 
 1. Node JS >= v12.x.x
-2. NPM >= v6.x.x
-3. [Gluu CE with Shibboleth SAML IDP](https://gluu.org/docs/gluu-server) >= 4.x.x, during Gluu CE installation it will ask you `Install Shibboleth SAML IDP` and you need to install SAML IDP into your Gluu CE. [Check here for more details about Gluu Server](https://gluu.org/docs/gluu-server)
+1. NPM >= v6.x.x
+1. Clone or download [node-passport](https://github.com/kdhttps/node-passport) for quick SP configuration. You can make your own also.
+1. [Gluu CE with Shibboleth SAML IDP](https://gluu.org/docs/gluu-server) >= 4.x.x, during Gluu CE installation it will ask you `Install Shibboleth SAML IDP` and you need to install SAML IDP into your Gluu CE. [Check here for more details about Gluu Server](https://gluu.org/docs/gluu-server)
 
 # Terminology
 
