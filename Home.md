@@ -1,4 +1,4 @@
-# Gluu Server Integration Tutorials
+# Gluu Server Integration Tutorials with Nodejs application
 
 1. [SAML SSO with Gluu Shibboleth: SP Initiated Flow](https://github.com/kdhttps/node-passport/wiki/SAML-SSO-with-Gluu-Shibboleth:-SP-Initiated-Flow)
 
