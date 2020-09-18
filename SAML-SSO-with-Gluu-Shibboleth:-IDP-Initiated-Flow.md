@@ -42,12 +42,12 @@ SP->User: allow user to use the resources
 
 Before implementation, you need some strong reason to do this because for me it is still sound weird that flow starts from IDP. I didn't face any real-time problem yet for this flow.
 
-For now let's assume, on your open website, there is on link or button to access some resources or features. This link or button has a request like below.
+For now let's assume, on your open website, there is on link or button to access some resources or features. This link or button has a request like below. Shibboleth SAML IDP provide this below endpoint to start IDP Initiated flow
 
 ```
 HTTP GET
 
-https://gluu.mali.org/idp/profile/SAML2/Unsolicited/SSO?providerId=passport_saml_rp
+https://[your_gluu_shibboleth_host]/idp/profile/SAML2/Unsolicited/SSO?providerId=passport_saml_rp
 ```
 
 You can pass some more query parameters in request:
