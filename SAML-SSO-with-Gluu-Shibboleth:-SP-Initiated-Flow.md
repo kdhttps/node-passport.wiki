@@ -182,7 +182,7 @@ There are two things
 If all is ok then your control will be passed to passport verify section:
 
 ```js
-const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
+const oPassportSAMLStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
   // verfiy section
   (profile, done) => {
     console.log('--- SAML Response ---', profile)
