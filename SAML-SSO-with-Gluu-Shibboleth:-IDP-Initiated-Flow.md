@@ -63,12 +63,12 @@ That's it. You just need to build this IDP request URL for implementation, the n
 
 ## IDP sends SAML Assertion response to SP
 
-After user authentication, IDP sends HTTP Post SAML Assertion response to SP at ACS URL. Here SP get userinfo from SAML assertion, redirect and allow user to access resources.
+After user authentication, IDP sends HTTP Post SAML Assertion response to SP at ACS URL. Here SP get user info from SAML assertion, redirect and allow user to access resources.
 
 As per `node-passport` code, after assertion, your control will be in the passport `verify` section.
 
 ```js
-const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
+const oPassportSAMLStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
   // verfiy section
   (profile, done) => {
     console.log('--- SAML Response ---', profile)
