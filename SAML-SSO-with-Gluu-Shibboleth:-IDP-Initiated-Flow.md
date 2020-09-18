@@ -1,10 +1,10 @@
 # SAML SSO IDP Initiated Flow
 
-In this blog, I am going to describe you about SAML SSO IDP Initiated flow with Gluu Shibboleth IDP.
+In this blog, I am going to describe to you about SAML SSO IDP Initiated flow with Gluu Shibboleth IDP.
 
 # Before Start
 
-Before start, try to implement [SAML SSO with Gluu Shibboleth: SP Initiated Flow](https://github.com/kdhttps/node-passport/wiki/SAML-SSO-with-Gluu-Shibboleth:-SP-Initiated-Flow), this is simple and general used flow which you will understand it easily. One more reason to do this is you need same configuration.
+Before start, try to implement [SAML SSO with Gluu Shibboleth: SP Initiated Flow](https://github.com/kdhttps/node-passport/wiki/SAML-SSO-with-Gluu-Shibboleth:-SP-Initiated-Flow), this is a simple and general used flow which you will understand it easily. One more reason to do this is you need the same configuration.
 
 # Prerequisite
 
@@ -40,9 +40,9 @@ SP->User: allow user to use the resources
 
 ## User request to IDP
 
-Before implementation you need some strong reason to do this because for me it is still sound weird that flow start from IDP. I didn't faced any real time problem yet for this flow.
+Before implementation, you need some strong reason to do this because for me it is still sound weird that flow starts from IDP. I didn't face any real-time problem yet for this flow.
 
-For now let's assume, on your open website, there is on link or button to access some resources or feature. This link or button has the request like below.
+For now let's assume, on your open website, there is on link or button to access some resources or features. This link or button has a request like below.
 
 ```
 HTTP GET
@@ -52,7 +52,7 @@ https://gluu.mali.org/idp/profile/SAML2/Unsolicited/SSO?providerId=passport_saml
 
 You can pass some more query parameters in request:
 
-1. `providerId` is the `entityId`. It is recommended. You can find it in SP metadata file that we generated in SP-initiated flow. IDP get to know on this parameter that which SP it need to send SAML assertion after user authentication.
-
-
-
+1. `providerId` is the `entityId`. It is recommended. You can find it in the SP metadata file that we generated in SP-initiated flow. IDP gets to know on from parameter which SP it need to send SAML assertion after user authentication.
+1. `shire`(optional) is `ACS URL`. if you skip it then IDP will get it from SP metadata.
+1. `target`(optional) is `relay state`, after the flow, SP redirect the user to this endpoint.
+1. `time`(optional) is the timestamp to help with stale request detection
