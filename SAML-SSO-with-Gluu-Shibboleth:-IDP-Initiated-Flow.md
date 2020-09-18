@@ -67,7 +67,7 @@ After user authentication, IDP sends HTTP Post SAML Assertion response to SP at 
 
 As per `node-passport` code, after assertion, your control will be in the passport `verify` section.
 
-```
+```js
 const oPassportOIDCStrategy = new PassportSAMLStrategy(strategyConfig.samlConfig,
   // verfiy section
   (profile, done) => {
