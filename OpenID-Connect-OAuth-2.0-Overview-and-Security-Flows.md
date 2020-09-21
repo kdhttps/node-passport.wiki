@@ -14,7 +14,7 @@ There are many reasons why to choose it,
 
     Just guess you have many applications/products and you are prompting the login page to user to access every individual application. This is bad. The solution is SSO. The OpenID Connect OAuth 2.0 is by default provide this great feature. In SSO, the user just needs to log in once, and then the user will be able to access Your any applications.
 
-3. Share Identity of user with other application
+3. Share User info with other application
 
     This is also one of the best features of OpenID Connect OAuth 2.0. 
 
