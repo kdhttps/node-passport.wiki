@@ -52,7 +52,7 @@ There are many flows in OpenID Connect.
 
 ## 1. Implicit Flow
 
-Because it exposes access_token into the browser URL and you will not have a refresh_token facility because the OP client is not able to call /token endpoint which requires client authentication.
+Don't use it because it exposes access_token into the browser URL and you will not have a `refresh_token` facility because the OP client is not able to call the `/token` endpoint which requires client authentication.
 
 Below is the implicit flow diagram which helps you to understand the whole flow.
 
