@@ -56,6 +56,31 @@ There are many flows in OpenID Connect.
 
 Don't use it because it exposes `access_token` into the browser URL and you will not have a `refresh_token` facility because the OP client is not able to call the `/token` endpoint which requires client authentication.
 
+Below is the implicit flow diagram which helps you to understand the whole flow.
+
+![implicit flow](https://user-images.githubusercontent.com/39133739/93784833-0da6bf80-fc4b-11ea-912f-93ad9e74b164.png)
+
+```
+https://sequencediagram.org/
+
+title Implicit Flow
+
+actor "++**User**++" as User #yellow
+fontawesome5solid f2d0 "++**RP**++" as RP #purple
+fontawesome5solid f5fd "++**Gluu OIDC Server**++" as OIDC #green
+
+User->RP: login request or directly request for protected resources \nusing browser or mobile app
+RP->OIDC: Redirect to **you_op_server.com/authorize** endpoint with \n **repsonse_type=token** and **redirect_uri**
+note over OIDC#lightgreen: Auth Process Started \ne.g. Login page or 2FA
+note over OIDC#lightgreen: User enter credentials
+note over OIDC#lightgreen: OIDC Server Authenticate the user and \nif all is ok then redirect to RP with **access_token**
+OIDC-#red>RP: Redirected to RP **your_rp.com/redirect_uri?access_token=[string]**. \nNote here **access_token** is in URL.
+RP->OIDC: Request to **your_op_server.com/userinfo** endpoint with **access_token** 
+OIDC->RP: Return user details
+RP->RP: Verify user and allow
+RP->User: Allow login or allow to access protected endpoints(resources)
+```
+
 ## 2. Authorization Code Flow
 
 In this flow, I am implementing the "OpenID Connect Authorization Code Flow" security. It is a widely used flow for Web Application Security.
