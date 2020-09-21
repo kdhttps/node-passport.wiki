@@ -59,3 +59,29 @@ It is your application that uses OIDC Server for user authentication **For Examp
 
 In this flow, I am implementing the "OpenID Connect Authorization Code Flow" security. It is a widely used flow for Web Application Security.
 
+```
+https://sequencediagram.org
+
+title OIDC Authorization Code Flow
+
+actor "++**User**++" as User #yellow
+fontawesome5solid f2d0 "++**RP**++" as RP #purple
+fontawesome5solid f5fd "++**Gluu OIDC Server**++" as OIDC #green
+
+User->RP: login request or directly request for protected resources \nusing browser or mobile app
+RP->OIDC: Redirect to **you_op_server.com/authorize** endpoint with \n **repsonse_type=code**, **redirect_uri**, **state** and some more as per requirements
+note over OIDC#lightgreen: Auth Process Started \ne.g. Login page or 2FA
+note over OIDC#lightgreen: User enter credentials
+note over OIDC#lightgreen: OIDC Server Authenticate the user and \nif all is ok then redirect to RP with **code** and **state
+OIDC->RP: Redirected to RP **your_rp.com/redirect_uri?code=[string]&state=[string]**
+RP->OIDC: Request to **your_op_server.com/token** endpoint with **code**
+OIDC->RP: Return **access_token**
+RP->OIDC: Request to **your_op_server.com/userinfo** endpoint with **access_token** 
+OIDC->RP: Return user details
+RP->RP: Verify users and allow
+RP->User: Allow login or allow to access protected endpoints(resources)
+```
+
+![OpenID Connect Authorization Code Flow](https://user-images.githubusercontent.com/39133739/93778422-8570ec00-fc43-11ea-987a-610ee77b66e5.png)
+
+
