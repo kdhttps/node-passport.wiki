@@ -1,4 +1,4 @@
-In this blog, we will secure our Nodejs application with the Gluu OpenID Connect Authorization Code flow and SSO.
+In this blog, we will secure our Nodejs application with the Gluu OpenID Connect(OIDC) Authorization Code flow and SSO.
 
 # What and Why OpenID Connect OAuth 2.0 security?
 
@@ -26,8 +26,27 @@ There are many reasons why to choose it,
 
    It provides an awesome feature to control user authentication using OAuth Tokens. For example: Allow users to use applications for specific time limits using access token expiration, revoke tokens and get a new token using the refresh token to continue user session.  
 
-Now think if you are building this thing on your own then this is also not a good idea Instead of use OpenID Connect Provider. In the market, one of the best OpenID Connect provider is Gluu who passed OpenID Connect Certification many times.
+Now think if you are building this thing on your own then this is also not a good idea Instead of use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who passed OpenID Connect Certification many times and the best thing about it is Open Source :heart:.
 
+Let's secure Nodejs application using Gluu OpenID Connect OAuth 2.0 and achieve the Single Sign On(SSO) facility.
+
+# Terminology
+
+### 1.OpenID Connect Server/Provider
+
+It is the server that follows the OpenID Connect standard and provides all the OpenID Connect features. **For Example:**: In your multiplayer game application, you are using **Google** for user login and authentication then **Google** is your OpenID Connect Server. 
+
+Abbreviations for OpenID Connect Server/Provider:
+
+- OP Server: OpenID Connect Provider Server
+- OIDC Server: OpenID Connect Server
+- OIDC Provider: OpenID Connect Provider
+
+All are the same :sunglasses:.
+
+### 2.RP (Relying Party)
+
+It is your application that uses OIDC Server for user authentication **For Example:** In your multiplayer game application, you are using **Google** for user login and authentication then **Google** is your OpenID Connect Server and **multiplayer game application** is RP(Relying Party). In OpenID Connect it called as **RP**. You can use **SP(Service Provider)** abbreviations also.
 
 # Prerequisite
 
@@ -35,4 +54,8 @@ Now think if you are building this thing on your own then this is also not a goo
 2. NPM >= v6.x.x
 3. Clone or download node-passport for quick SP configuration. You can make your own also.
 4. [Gluu Server](https://gluu.org/docs/gluu-server/4.2/)
+
+# Flow
+
+In this flow, I am implementing the "OpenID Connect Authorization Code Flow" security. It is a widely used flow for Web Application Security.
 
