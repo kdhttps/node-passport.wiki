@@ -1,6 +1,6 @@
 In this blog, I'll give you an overview of OpenID Connect and its security flows.
 
-# What and Why OpenID Connect OAuth 2.0 security?
+## What and Why OpenID Connect OAuth 2.0 security?
 
 It is the security framework. It has many flows as per application requirements, that defines how to request and respond for authentication and authorization.
 
@@ -18,13 +18,13 @@ There are many reasons why to choose it,
 
     This is also one of the best features of OpenID Connect OAuth 2.0. 
 
-    For example: You have one multiple player game application and you are prompting registration form, force users to enter details, and login users to play games. isn't it a bad idea? The solution is OpenID Connect OAuth 2.0.
+    **For example:** You have one **multiple player game application** and you are prompting registration form, force users to enter details, and login users to play games. isn't it a bad idea? **The solution is OpenID Connect OAuth 2.0.**
     
-    You must have seen in so many applications that log in with Twitter, Gmail, Facebook, etc.... So Once a user clicks on a button it redirects us to specific social media(OP - OpenID Connect Server). Users login to social media, redirect back to the current application and the current application allows us to log in. So How can social media platform allows the other application to authenticate and authorized user so This is OpenID Connect OAuth 2.0 security.
+    You must have seen in so many applications that log in with **Twitter, Gmail, Facebook,** etc.... So Once a user clicks on a button it redirects us to specific social media(OP - OpenID Connect Server). Users login to social media, redirect back to the current application and the current application allows us to log in. **So How can social media platform allows the other application to authenticate and authorized user so This is OpenID Connect OAuth 2.0 security.**
 
 4. Many other features :bookmark_tabs: 
 
-   It provides an awesome feature to control user authentication using OAuth Tokens. For example: Allow users to use applications for specific time limits using access token expiration, revoke tokens and get a new token using the refresh token to continue user session.  
+   It provides an awesome feature to control user authentication using **OAuth Tokens**. For example: Allow users to use applications for specific time limits using **access token expiration, revoke tokens**, and get a new token using the **refresh token** to continue user session.  
 
 ## [Gluu](https://gluu.org) :dart: 
 
