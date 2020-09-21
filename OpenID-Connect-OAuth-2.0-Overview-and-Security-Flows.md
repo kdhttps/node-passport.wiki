@@ -6,15 +6,15 @@ It is the security framework. It has many flows as per application requirements,
 
 There are many reasons why to choose it,
 
-1. `Security`
+1. `Security` :closed_lock_with_key: 
 
     The user identity and data security is a crucial part of every application. Your application should need to be 100% sure that the one who is using the application is the correct user. The only username/password security to identify users and for application security is a bad idea :-1:.
 
-2. `SSO(Single Sign-On)`
+2. `SSO(Single Sign-On)` :100: 
 
     Just guess you have many applications/products and you are prompting the login page to user to access every individual application. This is bad. The solution is SSO. The OpenID Connect OAuth 2.0 is by default provide this great feature. In SSO, the user just needs to log in once, and then the user will be able to access Your any applications.
 
-3. Share User info with other application
+3. Share User info with other application :dart: 
 
     This is also one of the best features of OpenID Connect OAuth 2.0. 
 
@@ -22,13 +22,15 @@ There are many reasons why to choose it,
     
     You must have seen in so many applications that log in with Twitter, Gmail, Facebook, etc.... So Once a user clicks on a button it redirects us to specific social media(OP - OpenID Connect Server). Users login to social media, redirect back to the current application and the current application allows us to log in. So How can social media platform allows the other application to authenticate and authorized user so This is OpenID Connect OAuth 2.0 security.
 
-4. Many other features
+4. Many other features :bookmark_tabs: 
 
    It provides an awesome feature to control user authentication using OAuth Tokens. For example: Allow users to use applications for specific time limits using access token expiration, revoke tokens and get a new token using the refresh token to continue user session.  
 
-Now think if you are building this thing on your own then this is also not a good idea Instead of use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who passed OpenID Connect Certification many times, customization and the best thing about it is Open Source :heart:.
+## [Gluu](https://gluu.org) :dart: 
 
-# Terminology
+Now think if you are building these above features on your own then this is also not a good idea. Use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who passed OpenID Connect Certification many times, customization, and the best thing about it is Open Source :heart:.
+
+# Terminology :books: 
 
 ### 1.OpenID Connect Server/Provider
 
