@@ -56,11 +56,6 @@ There are many flows in OpenID Connect.
 
 Don't use it because it exposes `access_token` into the browser URL and you will not have a `refresh_token` facility because the OP client is not able to call the `/token` endpoint which requires client authentication.
 
-Below is the implicit flow diagram which helps you to understand the whole flow.
-
-![implicit flow](https://dev-to-uploads.s3.amazonaws.com/i/k7aly1bl3t37w1qgejhk.png)
-
-
 ## 2. Authorization Code Flow
 
 In this flow, I am implementing the "OpenID Connect Authorization Code Flow" security. It is a widely used flow for Web Application Security.
