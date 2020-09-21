@@ -59,7 +59,7 @@ It is your application that uses OIDC Server for user authentication **For Examp
 
 In this flow, I am implementing the "OpenID Connect Authorization Code Flow" security. It is a widely used flow for Web Application Security.
 
-![OpenID Connect Authorization Code Flow](https://user-images.githubusercontent.com/39133739/93778422-8570ec00-fc43-11ea-987a-610ee77b66e5.png)
+![OpenID Connect Authorization Code Flow](https://user-images.githubusercontent.com/39133739/93778662-c2d57980-fc43-11ea-9b6b-d6922136f095.png)
 
 
 ```
@@ -81,6 +81,6 @@ RP->OIDC: Request to **your_op_server.com/token** endpoint with **code**
 OIDC->RP: Return **access_token**
 RP->OIDC: Request to **your_op_server.com/userinfo** endpoint with **access_token** 
 OIDC->RP: Return user details
-RP->RP: Verify users and allow
+RP->RP: Verify user and allow
 RP->User: Allow login or allow to access protected endpoints(resources)
 ```
