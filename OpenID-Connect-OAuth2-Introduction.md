@@ -28,8 +28,6 @@ There are many reasons why to choose it,
 
 Now think if you are building this thing on your own then this is also not a good idea Instead of use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who passed OpenID Connect Certification many times and the best thing about it is Open Source :heart:.
 
-Let's secure Nodejs application using Gluu OpenID Connect OAuth 2.0 and achieve the Single Sign On(SSO) facility.
-
 # Terminology
 
 ### 1.OpenID Connect Server/Provider
@@ -46,16 +44,19 @@ All are the same :sunglasses:.
 
 ### 2.RP (Relying Party)
 
-It is your application that uses OIDC Server for user authentication **For Example:** In your multiplayer game application, you are using **Google** for user login and authentication then **Google** is your OpenID Connect Server and **multiplayer game application** is RP(Relying Party). In OpenID Connect it called as **RP**. You can use **SP(Service Provider)** abbreviations also.
-
-# Prerequisite
-
-1. Node JS >= v12.x.x
-2. NPM >= v6.x.x
-3. Clone or download node-passport for quick SP configuration. You can make your own also.
-4. [Gluu Server](https://gluu.org/docs/gluu-server/4.2/)
+It is your application that uses OIDC Server for user authentication **For Example:** In your multiplayer game application, you are using **Google** for user login and authentication then **Google** is your OpenID Connect Server and **multiplayer game application** is RP(Relying Party). In OpenID Connect it called as **RP**. You can also call it **SP(Service Provider)** and **OP Client**.
 
 # Flow
+
+There are many flows in OpenID Connect.
+
+## 1. Implicit Flow
+
+Because it exposes access_token into the browser URL and you will not have a refresh_token facility because the OP client is not able to call /token endpoint which requires client authentication.
+
+Below is the implicit flow diagram which helps you to understand the whole flow.
+
+## 2. Authorization Code Flow
 
 In this flow, I am implementing the "OpenID Connect Authorization Code Flow" security. It is a widely used flow for Web Application Security.
 
