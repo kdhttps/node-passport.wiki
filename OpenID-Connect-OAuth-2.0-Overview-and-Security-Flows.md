@@ -1,4 +1,4 @@
-In this blog, we will secure our Nodejs application with the Gluu OpenID Connect(OIDC) Authorization Code flow and SSO.
+In this blog, I'll give you an overview of OpenID Connect and its security flows.
 
 # What and Why OpenID Connect OAuth 2.0 security?
 
@@ -26,7 +26,7 @@ There are many reasons why to choose it,
 
    It provides an awesome feature to control user authentication using OAuth Tokens. For example: Allow users to use applications for specific time limits using access token expiration, revoke tokens and get a new token using the refresh token to continue user session.  
 
-Now think if you are building this thing on your own then this is also not a good idea Instead of use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who passed OpenID Connect Certification many times and the best thing about it is Open Source :heart:.
+Now think if you are building this thing on your own then this is also not a good idea Instead of use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who passed OpenID Connect Certification many times, customization and the best thing about it is Open Source :heart:.
 
 # Terminology
 
@@ -87,3 +87,5 @@ OIDC->RP: Return user details
 RP->RP: Verify user and allow
 RP->User: Allow login or allow to access protected endpoints(resources)
 ```
+
+Use it for your web application security. 
