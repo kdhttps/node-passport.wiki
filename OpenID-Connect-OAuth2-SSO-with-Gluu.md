@@ -116,3 +116,8 @@ This handler will get `code` and `state` from the URL and hit the `token endpoin
 
 You authentication process is finished here. You have `access_token` and `user details` now.
 
+## SSO
+
+Now use same configurations(except redirect url) with your other application and when you request for login, it will redirect you OP Server but OP Server will not prompt you for login page again, you will redirect back to your application and logged in because you already logged in and your session is on at OP Server side. 
+
+So here you just need to login one time and you can easily use other applications this what we called `Single Sing On`.
