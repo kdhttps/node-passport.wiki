@@ -110,13 +110,17 @@ RP->RP: Verify user and allow
 RP->User: Allow login or allow to access protected endpoints(resources)
 ```
 
-Use it for your web application security. Let's see the programetically implementation.
+Use it for your web application security. Let's see the implementation.
 
-### Stage 1 RP Configuration: Generate Authorization URL and Request to OP Server
+### Stage 1 Create a new OP Client into your OP Server
+
+In `Gluu` case, You can use `oxTrust(Admin UI)` to create OP Client and get `Client ID` and `Client Secret`. We need this client details in `RP` application for next step. [Check here for more details]().
+
+### Stage 2 RP Configuration: Generate Authorization URL and Request to OP Server
 
 - First you need generate `Authorization` request to OP Server to `authorization_endpoint`. 
 
-- You can get the `authorization_endpoint` from `OP Discovery URL`. Hit `https://your_op_server.com/.well-known/openid-configuration` URL into your bowser. If your OP supports OpenID Connect concepts then you will definitely get response from this endpoint. In gluu case it is like `https://your_op_server.com/oxauth/restv1/authorize`.
+- You can get the `authorization_endpoint` from `OP Discovery URL`. Hit `https://your_op_server.com/.well-known/openid-configuration` URL into your bowser. If your OP supports OpenID Connect concepts then you will definitely get response from this endpoint. In `gluu` case it is like `https://your_op_server.com/oxauth/restv1/authorize`.
 
 - search `authorization_endpoint` in discovery response. 
 
@@ -125,8 +129,41 @@ Use it for your web application security. Let's see the programetically implemen
 ```url
 https://your_op_server.com/oxauth/restv1/authorize
 ?response_type=code
-&client_id=13d55391-c08f-467c-85db-6a4a4f3b7c8f
-&redirect_uri=http://localhost:4200/auth/oidc/redirect
+&client_id=<your_op_server_client_id>
+&redirect_uri=<your_rp_redirect_handler_url>
 &scope=openid openid email profile
-&state=T0jhEMilZoZhdp17aCQrN/aI
+&state=<random_string>
 ```
+
+- Use browser and hit this request or if you have RP application then add request facility there.
+
+- After request, we will redirected to OP Server. OP Server will authenticate the User and redirect back to RP endpoint that is `redirect_uri=<your_rp_redirect_handler_url>` with `code` and `state`.
+
+### State 3 RP Configuration: Get `access_token` and `userinfo`
+
+- Get `state` parameter value from URL and check it with your authorization request `state` of `Stage 2`.
+
+- Get `code` parameter value from URL and request to `token_endpoint` of OP Server which also you get from discovery URL. You may need to pass `Authorization` header as per `authentication method for token endpoint` configuration of your OP Server. Let's assume we have `client_secret_post` method. [More details](https://tools.ietf.org/html/rfc6749#section-2.3.1). so your request will be like below example:
+
+```sh
+curl --location --request POST 'https://your_op_server.com/oxauth/restv1/token' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=authorization_code' \
+--data-urlencode 'redirect_uri=http://localhost:4200/auth/gluu/redirect' \
+--data-urlencode 'client_id=<your_op_client_id>' \
+--data-urlencode 'client_secret=<your_op_client_secret>' \
+--data-urlencode 'code=<code>'
+```
+
+You will get `access_token`, `refresh_token` and `id_token` in response. 
+
+- Next is to use this `access_token` and request to `userinfo_endpoint`
+
+```sh
+curl -k -X GET \
+  https://your_op_server.com/oxauth/restv1/userinfo \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer <access_token>' \
+```
+
+- Now you have authenticated user. Flow completed.
