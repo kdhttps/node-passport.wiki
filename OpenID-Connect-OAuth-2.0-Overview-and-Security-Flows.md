@@ -114,7 +114,7 @@ Use it for your web application security. Let's see the implementation.
 
 ### Stage 1 Create a new OP Client into your OP Server
 
-In `Gluu` case, You can use `oxTrust(Admin UI)` to create OP Client and get `Client ID` and `Client Secret`. We need this client details in `RP` application for next step. [Check here for more details]().
+In `Gluu` case, You can use `oxTrust(Admin UI)` to create OP Client and get `Client ID` and `Client Secret`. We need this client details in `RP` application for next step. [Check here for more details](https://github.com/kdhttps/node-passport/wiki/OpenID-Connect-OAuth2-SSO-with-Gluu#stage-1-op-server-configuration-create-a-new-op-client-into-your-op-server).
 
 ### Stage 2 RP Configuration: Generate Authorization URL and Request to OP Server
 
