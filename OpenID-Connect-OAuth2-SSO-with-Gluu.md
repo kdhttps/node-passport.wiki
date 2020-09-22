@@ -1,1 +1,34 @@
-OpenID Connect OAuth2 SSO with Gluu
+In this blog, I'll describe you that how you can integrated `OpenID Connect OAuth 2.0 Single Sign On` feature into your `NodeJS Application` using the `Gluu OpenID Connect Server/Provider`.
+
+In this blog, I am securing `NodeJS Application` using `OpenID Connect Authorization Code security flow`. For quick integration and configuration I am using NPM package `passport` and `passport-openidconnect`. If you are using any other programing language or platform then you can definitely find the `OAuth library` for your platform, just search it on google, find it and try to implement it.
+
+[Please check my previous blog to get more idea on OpenID Connect OAuth 2.0 concepts and flows](https://github.com/kdhttps/node-passport/wiki/OpenID-Connect-OAuth-2.0-Overview-and-Security-Flows).
+
+# OIDC Authorization Code Flow
+
+
+
+![OpenID Connect Authorization Code Flow](https://user-images.githubusercontent.com/39133739/93778662-c2d57980-fc43-11ea-9b6b-d6922136f095.png)
+
+```
+https://sequencediagram.org
+
+title OIDC Authorization Code Flow
+
+actor "++**User**++" as User #yellow
+fontawesome5solid f2d0 "++**RP**++" as RP #purple
+fontawesome5solid f5fd "++**Gluu OIDC Server**++" as OIDC #green
+
+User->RP: login request or directly request for protected resources \nusing browser or mobile app
+RP->OIDC: Redirect to **you_op_server.com/authorize** endpoint with \n **repsonse_type=code**, **redirect_uri**, **state** and some more as per requirements
+note over OIDC#lightgreen: Auth Process Started \ne.g. Login page or 2FA
+note over OIDC#lightgreen: User enter credentials
+note over OIDC#lightgreen: OIDC Server Authenticate the user and \nif all is ok then redirect to RP with **code** and **state
+OIDC->RP: Redirected to RP **your_rp.com/redirect_uri?code=[string]&state=[string]**
+RP->OIDC: Request to **your_op_server.com/token** endpoint with **code**
+OIDC->RP: Return **access_token**
+RP->OIDC: Request to **your_op_server.com/userinfo** endpoint with **access_token** 
+OIDC->RP: Return user details
+RP->RP: Verify user and allow
+RP->User: Allow login or allow to access protected endpoints(resources)
+```
