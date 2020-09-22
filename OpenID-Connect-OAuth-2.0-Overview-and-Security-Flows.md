@@ -110,4 +110,23 @@ RP->RP: Verify user and allow
 RP->User: Allow login or allow to access protected endpoints(resources)
 ```
 
-Use it for your web application security. 
+Use it for your web application security. Let's see the programetically implementation.
+
+### Stage 1 RP Configuration: Generate Authorization URL and Request to OP Server
+
+- First you need generate `Authorization` request to OP Server to `authorization_endpoint`. 
+
+- You can get the `authorization_endpoint` from `OP Discovery URL`. Hit `https://your_op_server.com/.well-known/openid-configuration` URL into your bowser. If your OP supports OpenID Connect concepts then you will definitely get response from this endpoint. In gluu case it is like `https://your_op_server.com/oxauth/restv1/authorize`.
+
+- search `authorization_endpoint` in discovery response. 
+
+- Now we need to build authorization request. as we are implementing the authorization code flow we need to pass below query parameters.
+
+```url
+https://your_op_server.com/oxauth/restv1/authorize
+?response_type=code
+&client_id=13d55391-c08f-467c-85db-6a4a4f3b7c8f
+&redirect_uri=http://localhost:4200/auth/oidc/redirect
+&scope=openid openid email profile
+&state=T0jhEMilZoZhdp17aCQrN/aI
+```

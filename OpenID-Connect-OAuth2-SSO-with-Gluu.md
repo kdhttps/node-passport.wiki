@@ -32,3 +32,20 @@ OIDC->RP: Return user details
 RP->RP: Verify user and allow
 RP->User: Allow login or allow to access protected endpoints(resources)
 ```
+
+# Prerequisite
+
+1. Node JS >= v12.x.x
+1. NPM >= v6.x.x
+1. Clone or download [node-passport](https://github.com/kdhttps/node-passport) for quick SP configuration. You can make your own also.
+1. [Gluu CE with Shibboleth SAML IDP](https://gluu.org/docs/gluu-server) >= 4.x.x, during Gluu CE installation it will ask you `Install Shibboleth SAML IDP` and you need to install SAML IDP into your Gluu CE. [Check here for more details about Gluu Server](https://gluu.org/docs/gluu-server)
+
+## Implementation and integration
+
+### Stage 1 RP Configuration: Generate Authorization URL and Request to OP Server
+
+The `NodeJS` is acting here as a RP(Relying Party) and `Gluu` as a OP Server Provider.
+
+- You can manually generate this URL and send redirect GET request to OP Server. [Check details here for manual integration](). But we are using `passport` and `passport-openidconnect` then we just need to add configuration and all this things handle by passport library.
+
+
