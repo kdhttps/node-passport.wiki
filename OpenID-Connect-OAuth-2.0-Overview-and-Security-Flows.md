@@ -83,7 +83,7 @@ RP->User: Allow login or allow to access protected endpoints(resources)
 
 ## 2. Authorization Code Flow
 
-In this flow, I am implementing the "OpenID Connect Authorization Code Flow" security. It is a widely used flow for Web Application Security.
+It is a widely used flow for Web Application Security. Where you no need to expose `access_token` in the browser.
 
 ![OpenID Connect Authorization Code Flow](https://user-images.githubusercontent.com/39133739/93778662-c2d57980-fc43-11ea-9b6b-d6922136f095.png)
 

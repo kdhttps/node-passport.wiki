@@ -4,9 +4,9 @@ In this blog, I am securing `NodeJS Application` using `OpenID Connect Authoriza
 
 [Please check my previous blog to get more idea on OpenID Connect OAuth 2.0 concepts and flows](https://github.com/kdhttps/node-passport/wiki/OpenID-Connect-OAuth-2.0-Overview-and-Security-Flows).
 
-# OIDC Authorization Code Flow
+## OIDC Authorization Code Flow
 
-
+It is a widely used flow for Web Application Security. Where you no need to expose `access_token` in the browser.
 
 ![OpenID Connect Authorization Code Flow](https://user-images.githubusercontent.com/39133739/93778662-c2d57980-fc43-11ea-9b6b-d6922136f095.png)
 
