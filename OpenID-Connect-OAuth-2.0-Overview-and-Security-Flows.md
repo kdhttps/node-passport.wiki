@@ -28,7 +28,7 @@ There are many reasons why to choose it,
 
 # [Gluu](https://gluu.org) :1st_place_medal: 
 
-Now think if you are building these above features on your own then this is also not a good idea. Use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who has passed OpenID Connect Certification many times, customization, and the best thing about it is Open Source :heart:.
+Now think if you are building these above features on your own then this is also not a good idea. Use OpenID Connect Provider. In the market, one of the best OpenID Connect providers is [Gluu](HTTP://gluu.org) who has passed OpenID Connect Certification many times, customization(UI + Security), and the best thing about it is Open Source :heart:.
 
 ## Terminology :books: 
 
